@@ -1,31 +1,37 @@
 import lockfile from 'proper-lockfile'
-import path from 'path'
-import fs from 'fs'
-import { LockerInterface } from '@adonisjs/core/types'
+import path from 'node:path'
+import fs from 'node:fs'
+
+export interface LockerInterface {
+  check(): Promise<boolean>
+  lock(): Promise<() => Promise<void>>
+  unlock(): Promise<void>
+}
 
 export default class Locker implements LockerInterface {
-    private lockFilename: string
-    constructor(
-        private name: string,
-        protected lockDir: string
-    ) {
-        this.lockFilename = this._getLockFilePath()
-        fs.mkdirSync(this.lockDir, { recursive: true })
-    }
+  private lockFilename: string
 
-    private _getLockFilePath() {
-        return path.join(this.lockDir, `${this.name}`)
-    }
+  constructor(
+    private name: string,
+    protected lockDir: string
+  ) {
+    this.lockFilename = this._getLockFilePath()
+    fs.mkdirSync(this.lockDir, { recursive: true })
+  }
 
-    public check() {
-        return lockfile.check(this.lockFilename, { realpath: false })
-    }
+  private _getLockFilePath() {
+    return path.join(this.lockDir, `${this.name}`)
+  }
 
-    public lock() {
-        return lockfile.lock(this.lockFilename, { realpath: false })
-    }
+  public check() {
+    return lockfile.check(this.lockFilename, { realpath: false })
+  }
 
-    public unlock() {
-        return lockfile.unlock(this.lockFilename, { realpath: false })
-    }
+  public lock() {
+    return lockfile.lock(this.lockFilename, { realpath: false })
+  }
+
+  public unlock() {
+    return lockfile.unlock(this.lockFilename, { realpath: false })
+  }
 }

@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "commandName": "make:task",
+      "description": "Generate a new task class",
+      "help": "",
+      "namespace": "make",
+      "aliases": [],
+      "flags": [],
+      "args": [
+        {
+          "name": "name",
+          "argumentName": "name",
+          "required": true,
+          "description": "Name of the task class",
+          "type": "string"
+        }
+      ],
+      "options": {},
+      "filePath": "make_task.js"
+    },
+    {
+      "commandName": "scheduler:run",
+      "description": "Start the task scheduler",
+      "help": "",
+      "namespace": "scheduler",
+      "aliases": [],
+      "flags": [],
+      "args": [],
+      "options": {
+        "startApp": true,
+        "staysAlive": true
+      },
+      "filePath": "scheduler_run.js"
+    }
+  ],
+  "version": 1
+}

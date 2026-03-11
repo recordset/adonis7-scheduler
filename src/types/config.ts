@@ -1,9 +1,7 @@
-/**
- * Scheduler configuration options
- */
 export interface SchedulerConfig {
-  /**
-   * Path where task classes are located
-   */
   tasksPath?: string
+}
+
+export function defineConfig(config: SchedulerConfig): SchedulerConfig {
+  return config
 }

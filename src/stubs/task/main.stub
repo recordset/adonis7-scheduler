@@ -1,0 +1,23 @@
+{{#var snakeName = string(name).snakeCase().toString()}}
+{{#var className = string(name).pascalCase().suffix('Task').toString()}}
+{{#var fileName = string(name).snakeCase().suffix('_task').ext('.ts').toString()}}
+{{{
+  exports({
+    to: app.makePath('app/tasks', fileName)
+  })
+}}}
+import { BaseTask, CronTimeV2 } from '@recordset/adonis7-scheduler/task'
+
+export default class {{ className }} extends BaseTask {
+  static get schedule() {
+    return CronTimeV2.everyMinute()
+  }
+
+  static get useLock() {
+    return false
+  }
+
+  async handle() {
+    // Task logic here
+  }
+}
